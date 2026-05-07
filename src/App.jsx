@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
+import { ToastProvider } from "./components/ui/Toast";
 import { MainLayout } from "./layouts/MainLayout";
 
 // Auth Pages
@@ -19,6 +20,7 @@ import { Notifications } from "./pages/notifications/Notifications";
 import { StudentPortal } from "./pages/student-portal/StudentPortal";
 import { FacultyPortal } from "./pages/faculty-portal/FacultyPortal";
 import { Settings } from "./pages/settings/Settings";
+import { Policy } from "./pages/policy/Policy";
 
 function App() {
   // Check if user is authenticated (mock implementation)
@@ -26,8 +28,9 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Router>
-        <Routes>
+      <ToastProvider>
+        <Router>
+          <Routes>
           {/* Public Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -48,15 +51,17 @@ function App() {
               <Route path="/student-portal" element={<StudentPortal />} />
               <Route path="/faculty-portal" element={<FacultyPortal />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/policies" element={<Policy />} />
             </Route>
           {/* ) : (
             <Route path="/*" element={<Navigate to="/login" replace />} />
           )} */}
 
           {/* Fallback */}
-          <Route path="*" element={<Navigate to={isAuthenticated ? "/" : "/login"} replace />} />
-        </Routes>
-      </Router>
+            <Route path="*" element={<Navigate to={isAuthenticated ? "/" : "/login"} replace />} />
+          </Routes>
+        </Router>
+      </ToastProvider>
     </ThemeProvider>
   );
 }

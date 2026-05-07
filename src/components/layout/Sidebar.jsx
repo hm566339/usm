@@ -13,7 +13,8 @@ import {
   LogOut,
   ChevronRight,
   Menu,
-  X
+  X,
+  ScrollText
 } from 'lucide-react'
 import { cn } from '../../utils/cn'
 
@@ -44,6 +45,12 @@ const navigation = [
     label: 'Communication', 
     items: [
       { name: 'Notifications', path: '/notifications', icon: Bell },
+    ] 
+  },
+  { 
+    label: 'Resources', 
+    items: [
+      { name: 'Policies', path: '/policies', icon: ScrollText },
     ] 
   },
   { 
