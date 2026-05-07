@@ -1,8 +1,9 @@
 import React from 'react'
+import { Outlet } from 'react-router-dom'
 import { Sidebar } from '../components/layout/Sidebar'
 import { Navbar } from '../components/layout/Navbar'
 
-export function MainLayout({ children }) {
+export function MainLayout() {
   return (
     <div className="flex h-screen bg-background">
       {/* Sidebar */}
@@ -14,10 +15,8 @@ export function MainLayout({ children }) {
         <Navbar />
 
         {/* Page Content */}
-        <main className="flex-1 overflow-auto">
-          <div className="p-6 md:ml-0">
-            {children}
-          </div>
+        <main className="flex-1 overflow-auto p-6">
+          <Outlet />
         </main>
       </div>
     </div>
